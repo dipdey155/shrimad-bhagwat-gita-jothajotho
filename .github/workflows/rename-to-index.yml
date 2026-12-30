@@ -1,0 +1,17 @@
+name: Rename landing page to index
+on:
+  workflow_dispatch:
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file to index.html
+        run: |
+          git mv shrimad-bhagwat-gita-jothajotho-landing-page.html index.html
+          git config user.name "dipdey155"
+          git config user.email "dipdey155@users.noreply.github.com"
+          git commit -m "Rename landing page to index.html"
+          git push
