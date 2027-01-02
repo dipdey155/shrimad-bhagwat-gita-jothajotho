@@ -1,0 +1,23 @@
+name: Rename episode 2 pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename temp files into place
+        run: |
+          git config user.name "dipdey155"
+          git config user.email "dipdey155@users.noreply.github.com"
+          mv shrimad-bhagwat-gita-jothajotho-landing-page.html index.html
+          mv gita-podcast.html podcast.html
+          mv assets/episode-59ffcc4f-2027-01-02.mp3 assets/podcast-4-7.mp3
+          git add -A
+          git commit -m "Publish episode 2: replace index.html and podcast.html, add assets/podcast-4-7.mp3"
+          git push
