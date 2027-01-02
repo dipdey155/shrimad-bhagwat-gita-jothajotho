@@ -1,0 +1,27 @@
+name: Rename temp files into place
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename temp files into place
+        run: |
+          set -e
+          mkdir -p assets
+          git mv -f episode-cc9ac4d4-2027-01-02.mp3 assets/podcast-2-47.mp3
+          git mv -f shrimad-bhagwat-gita-jothajotho-landing-page.html index.html
+          git mv -f gita-podcast.html podcast.html
+          git status --short
+      - name: Commit and push renames
+        run: |
+          git config user.name "dipdey155"
+          git config user.email "dipdey155@users.noreply.github.com"
+          git commit -m "Publish audio fix: MP3 at assets/podcast-2-47.mp3, replace index.html and podcast.html"
+          git push
